@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр сертификата</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #FFF5F9; color: #555; line-height: 1.6; }
+        header { background: linear-gradient(to right, #FFE6F2, #F0E6FF); padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { color: #851de0; font-size: 32px; }
+        nav a { margin-left: 20px; text-decoration: none; color: #740eda; font-weight: bold; }
+        nav a:hover { color: #FF7EB9; }
+        .btn { background: linear-gradient(to right, #f36faf, #af71f7); color: white; border: none; padding: 12px 30px; font-size: 16px; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
+        .btn:hover { background: linear-gradient(to right, #FF9BC8, #C9A0FF); }
+        .container { max-width: 600px; margin: 20px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .container h1 { color: #851de0; margin-bottom: 30px; text-align: center; }
+        .info-block { background: #FFF5F9; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .info-row { padding: 10px; border-bottom: 1px solid #ddd; }
+        .info-label { font-weight: bold; color: #740eda; width: 150px; display: inline-block; }
+        .info-value { color: #555; }
+        .form-actions { text-align: center; }
+        .form-actions .btn { margin: 0 10px; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo"><h1>Cosmetology</h1></div>
+    <nav><a href="/">Главная</a><a href="/dashboard">Панель управления</a></nav>
+</header>
+<div class="container">
+    <h1>Просмотр сертификата</h1>
+    <div class="info-block">
+        <div class="info-row"><span class="info-label">ID:</span><span class="info-value" th:text="${certificate.id}"></span></div>
+        <div class="info-row"><span class="info-label">Доступность:</span><span class="info-value" th:text="${certificate.availability ? 'Доступен' : 'Не доступен'}"></span></div>
+        <div class="info-row"><span class="info-label">Клиент ID:</span><span class="info-value" th:text="${certificate.clientId}"></span></div>
+    </div>
+    <div class="form-actions">
+        <a href="/certificates" class="btn">Назад</a>
+        <a th:href="@{/certificates/edit/{id}(id=${certificate.id})}" class="btn">Редактировать</a>
+    </div>
+</div>
+</body>
+</html>

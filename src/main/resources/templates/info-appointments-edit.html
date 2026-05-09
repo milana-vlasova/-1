@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать информацию о записи</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #FFF5F9; color: #555; line-height: 1.6; }
+        header { background: linear-gradient(to right, #FFE6F2, #F0E6FF); padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { color: #851de0; font-size: 32px; }
+        nav a { margin-left: 20px; text-decoration: none; color: #740eda; font-weight: bold; }
+        nav a:hover { color: #FF7EB9; }
+        .btn { background: linear-gradient(to right, #f36faf, #af71f7); color: white; border: none; padding: 12px 30px; font-size: 16px; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
+        .btn:hover { background: linear-gradient(to right, #FF9BC8, #C9A0FF); }
+        .container { max-width: 600px; margin: 20px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .container h1 { color: #851de0; margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #740eda; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #af71f7; }
+        .form-actions { margin-top: 30px; text-align: center; }
+        .form-actions .btn { margin: 0 10px; }
+        .error-block { background: #ffe6e6; border-left: 4px solid #ff4757; padding: 15px; margin-bottom: 20px; border-radius: 5px; color: #ff4757; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo"><h1>Cosmetology</h1></div>
+    <nav><a href="/">Главная</a><a href="/dashboard">Панель управления</a></nav>
+</header>
+<div class="container">
+    <h1>Редактировать информацию о записи</h1>
+    <div th:if="${error}" class="error-block" th:text="${error}"></div>
+    <form th:action="@{/info-appointments/edit/{id}(id=${infoAppointment.id})}" method="post">
+        <div class="form-group">
+            <label>Дата и время:</label>
+            <input type="datetime-local" name="appointmentDate" th:value="${infoAppointment.appointmentDate}" required />
+        </div>
+        <div class="form-group">
+            <label>Статус:</label>
+            <select name="status">
+                <option value="Подтверждена" th:selected="${infoAppointment.status == 'Подтверждена'}">Подтверждена</option>
+                <option value="Выполнена" th:selected="${infoAppointment.status == 'Выполнена'}">Выполнена</option>
+                <option value="Отменена" th:selected="${infoAppointment.status == 'Отменена'}">Отменена</option>
+                <option value="Ожидает" th:selected="${infoAppointment.status == 'Ожидает'}">Ожидает</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Итоговая цена (₽):</label>
+            <input type="number" step="0.01" name="totalPrice" th:value="${infoAppointment.totalPrice}" required />
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn">Сохранить</button>
+            <a href="/info-appointments" class="btn">Отмена</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

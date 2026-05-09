@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о записях</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #FFF5F9; color: #555; line-height: 1.6; }
+        header { background: linear-gradient(to right, #FFE6F2, #F0E6FF); padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { color: #851de0; font-size: 32px; }
+        nav a { margin-left: 20px; text-decoration: none; color: #740eda; font-weight: bold; }
+        nav a:hover { color: #FF7EB9; }
+        .btn { background: linear-gradient(to right, #f36faf, #af71f7); color: white; border: none; padding: 12px 30px; font-size: 16px; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
+        .btn:hover { background: linear-gradient(to right, #FF9BC8, #C9A0FF); }
+        .btn-small { background: linear-gradient(to right, #f36faf, #af71f7); color: white; border: none; padding: 5px 12px; font-size: 12px; border-radius: 20px; cursor: pointer; text-decoration: none; display: inline-block; margin: 2px; }
+        .btn-small:hover { background: linear-gradient(to right, #FF9BC8, #C9A0FF); }
+        .btn-danger { background: linear-gradient(to right, #ff6b6b, #ff4757); }
+        .btn-danger:hover { background: linear-gradient(to right, #ff8787, #ff6b6b); }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .container h1 { color: #851de0; margin-bottom: 30px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: linear-gradient(to right, #FFE6F2, #F0E6FF); color: #740eda; }
+        tr:hover { background-color: #FFF5F9; }
+        .actions-cell { white-space: nowrap; }
+        .actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .search-form { display: flex; gap: 10px; }
+        .search-form input { padding: 8px 15px; border: 1px solid #ddd; border-radius: 20px; width: 200px; }
+        .pagination { margin-top: 30px; text-align: center; }
+        .pagination a { display: inline-block; padding: 8px 15px; margin: 0 3px; background: #FFF5F9; color: #740eda; text-decoration: none; border-radius: 20px; }
+        .pagination a:hover, .pagination a.active { background: linear-gradient(to right, #f36faf, #af71f7); color: white; }
+        .success-block { background: #e6ffe6; border-left: 4px solid #00cc00; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo"><h1>Cosmetology</h1></div>
+    <nav><a href="/">Главная</a><a href="/dashboard">Панель управления</a></nav>
+</header>
+<div class="container">
+    <h1>Информация о записях</h1>
+    <div th:if="${success}" class="success-block" th:text="${success}"></div>
+    <div class="actions">
+        <a href="/info-appointments/create" class="btn">Добавить информацию</a>
+        <form action="/info-appointments/search" method="get" class="search-form">
+            <input type="text" name="status" placeholder="Поиск по статусу">
+            <button type="submit" class="btn">Найти</button>
+        </form>
+    </div>
+    <table>
+        <thead><tr><th>ID</th><th>Дата и время</th><th>Статус</th><th>Итоговая цена</th><th>Действия</th>}</thead>
+        <tbody>
+        <tr th:each="item : ${infoAppointments}">
+            <td th:text="${item.id}">1</td>
+            <td th:text="${item.appointmentDate}">2024-01-01 10:00</td>
+            <td th:text="${item.status}">Подтверждена</td>
+            <td th:text="${item.totalPrice}">2500</td>
+            <td class="actions-cell">
+                <a th:href="@{/info-appointments/view/{id}(id=${item.id})}" class="btn-small">Просмотр</a>
+                <a th:href="@{/info-appointments/edit/{id}(id=${item.id})}" class="btn-small">Редактировать</a>
+                <a th:href="@{/info-appointments/delete/{id}(id=${item.id})}" class="btn-small btn-danger" onclick="return confirm('Удалить запись?')">Удалить</a>
+            </td>
+        </tr>
+        <tr th:if="${infoAppointments.empty}"><td colspan="5" style="text-align:center">Нет данных</td></tr>
+        </tbody>
+    </table>
+    <div class="pagination" th:if="${totalPages > 0}">
+        <a th:if="${currentPage > 0}" th:href="@{/info-appointments(page=${currentPage - 1})}">Назад</a>
+        <a th:each="i : ${#numbers.sequence(0, totalPages-1)}" th:href="@{/info-appointments(page=${i})}" th:text="${i+1}" th:classappend="${currentPage == i} ? 'active' : ''"></a>
+        <a th:if="${currentPage < totalPages - 1}" th:href="@{/info-appointments(page=${currentPage + 1})}">Вперед</a>
+    </div>
+</div>
+</body>
+</html>
